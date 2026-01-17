@@ -1,0 +1,59 @@
+# ESP32 and Arduino specific
+*.elf
+*.bin
+*.hex
+*.map
+*.lst
+build/
+.pio/
+.vscode/
+.pioenvs/
+.piolibdeps/
+
+# IDE specific
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Configuration files (keep template, ignore actual credentials)
+config.h
+secrets.h
+credentials.h
+
+# Build artifacts
+*.o
+*.a
+*.so
+*.exe
+
+# Logs
+*.log
+debug.log
+serial.log
+
+# Python (if using scripts)
+__pycache__/
+*.pyc
+*.pyo
+venv/
+env/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.old
+
+# Documentation build
+docs/_build/
+site/
+
+# Test results
+test_results/
+coverage/
+
+# Keep template files
+!config.h.example
+!secrets.h.example

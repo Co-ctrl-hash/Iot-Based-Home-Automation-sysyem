@@ -1,0 +1,52 @@
+/**
+ * Configuration File for ESP32 Smart Home Automation System
+ * 
+ * INSTRUCTIONS:
+ * 1. Copy this file and rename it to config.h
+ * 2. Update the WiFi credentials below
+ * 3. Adjust pin definitions if using different GPIO pins
+ * 4. Configure thresholds based on your requirements
+ */
+
+#ifndef CONFIG_H
+#define CONFIG_H
+
+// ==================== WIFI CONFIGURATION ====================
+// Replace with your network credentials
+#define WIFI_SSID     "YourWiFiSSID"
+#define WIFI_PASSWORD "YourWiFiPassword"
+
+// ==================== MQTT CONFIGURATION (Optional) ====================
+// Uncomment and configure if using MQTT
+// #define MQTT_ENABLED
+// #define MQTT_SERVER   "mqtt.example.com"
+// #define MQTT_PORT     1883
+// #define MQTT_USER     "username"
+// #define MQTT_PASS     "password"
+// #define MQTT_TOPIC    "home/esp32"
+
+// ==================== SENSOR THRESHOLDS ====================
+#define TEMP_THRESHOLD_HIGH   28.0  // °C - Turn on fan
+#define TEMP_THRESHOLD_LOW    25.0  // °C - Turn off fan
+#define TEMP_CRITICAL         45.0  // °C - Emergency shutdown
+#define HUMIDITY_THRESHOLD    80.0  // % - High humidity alert
+
+// ==================== AUTO MODE SETTINGS ====================
+#define MOTION_TIMEOUT        30000 // ms - Turn off light after this time
+#define SENSOR_READ_INTERVAL  2000  // ms - How often to read sensors
+#define AUTO_MODE_ENABLED     false // Default auto mode state
+
+// ==================== SAFETY SETTINGS ====================
+#define WATCHDOG_TIMEOUT      60000 // ms - System watchdog timer
+#define MAX_ERROR_COUNT       5     // Maximum errors before restart
+#define SENSOR_TIMEOUT        10000 // ms - Max time between valid readings
+
+// ==================== DEBUG SETTINGS ====================
+#define DEBUG_ENABLED         true  // Enable serial debug output
+#define DEBUG_INTERVAL        10000 // ms - Debug output interval
+
+// ==================== HARDWARE VALIDATION ====================
+// Set to true to run hardware tests on startup
+#define RUN_HARDWARE_TEST     false
+
+#endif // CONFIG_H
